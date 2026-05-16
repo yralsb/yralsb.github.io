@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>AI-Конструктор — Создай МАКС-бота с нейросетью RAG</title>
+    <meta name="description" content="34 занятия → 1 живой продукт → Портфолио в резюме. Создай своего МАКС-бота с искусственным интеллектом и RAG-системой без опыта программирования.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Sticky Header -->
+    <header class="header">
+        <div class="container header__container">
+            <div class="logo">
+                <div class="logo__icon">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <span class="logo__text">AI-Конструктор</span>
+            </div>
+            <nav class="nav">
+                <a href="#about" class="nav__link">О кружке</a>
+                <a href="#goals" class="nav__link">Цели/Задачи</a>
+                <a href="#plan" class="nav__link">План</a>
+                <a href="#contacts" class="nav__link">Контакты</a>
+            </nav>
+            <button class="btn btn--neon pulse" id="signupBtn">Записаться</button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu__close">
+            <i class="fas fa-times"></i>
+        </button>
+        <nav class="mobile-nav">
+            <a href="#about" class="mobile-nav__link">О кружке</a>
+            <a href="#plan" class="mobile-nav__link">План</a>
+            <a href="#goals" class="mobile-nav__link">Цели/Задачи</a>
+            <a href="#contacts" class="mobile-nav__link">Контакты</a>
+        </nav>
+        <button class="btn btn--neon mobile-signup">Записаться</button>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="container hero__container">
+                <div class="hero__content">
+                    <div class="hero__badge">
+                        <i class="fas fa-brain"></i> AI-КОНСТРУКТОР | ПРОДУКТОВЫЙ ПОДХОД
+                    </div>
+                    <div class="hero__title" id="heroTitle">
+                        <span class="hero__title-line">СОЗДАВАЙТЕ</span>
+                        <span class="hero__title-line">ИНТЕЛЛЕКТУАЛЬНЫХ</span>
+                        <span class="hero__title-line hero__title-line--glow" id="typingLine">МАКС-БОТОВ<span class="cursor">|</span></span>
+                    </div>
+                    <div class="hero__features">
+                        <div class="hero__feature">
+                            <i class="fas fa-robot hero__feature-icon"></i>
+                            <span>Собери своего МАКС-бота с RAG и YandexGPT/GigaChat</span>
+                        </div>
+                        <div class="hero__feature">
+                            <i class="fas fa-calendar-alt hero__feature-icon"></i>
+                            <span>34 занятия → 1 живой продукт → Портфолио в резюме</span>
+                        </div>
+                        <div class="hero__feature">
+                            <i class="fas fa-database hero__feature-icon"></i>
+                            <span>Обучение через создание: от идеи до защиты в МАКС</span>
+                        </div>
+                    </div>
+                    <div class="hero__buttons">
+                        <button class="btn btn--primary" id="moreBtn">Подробнее</button>
+                        <button class="btn btn--outline" id="programBtn">Смотреть программу</button>
+                    </div>
+                </div>
+                <div class="hero__visual">
+                    <div class="bot-preview">
+                        <div class="bot-preview__header">
+                            <span class="bot-preview__dot red"></span>
+                            <span class="bot-preview__dot yellow"></span>
+                            <span class="bot-preview__dot green"></span>
+                            <span class="bot-preview__title">
+                                <i class="fas fa-comment-dots"></i> МАКС | @AIConstructorBot
+                            </span>
+                        </div>
+                        <div class="bot-preview__chat" id="botChat">
+                            <div class="message message--bot">
+                                <i class="fas fa-robot"></i>
+                                <span class="message__text">Привет! Я твой AI-помощник с RAG-системой</span>
+                            </div>
+                            <div class="message message--bot">
+                                <i class="fas fa-database"></i>
+                                <span class="message__text">Знаю ответы по документам колледжа и могу генерировать контент!</span>
+                            </div>
+                        </div>
+                        <div class="bot-preview__input">
+                            <input type="text" id="chatInput" placeholder="Спроси про расписание или помоги с рефератом..." autocomplete="off">
+                            <button id="sendMessageBtn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="container">
+                <h2 class="section-title">О кружке</h2>
+                <div class="about__content">
+                    <div class="about__text">
+                        <p><strong>«AI-Конструктор: продуктовый подход в искусственном интеллекте»</strong> — дополнительная общеразвивающая программа технической направленности. Мы восполняем дефицит кадров, способных применять GenAI для решения прикладных задач.</p>
+                        <p>В отличие от классических курсов, вы не изучаете абстрактные концепции, а последовательно создаете собственный цифровой продукт — чат-бота для национального российского мессенджера <strong>МАКС</strong> с интеграцией RAG (Retrieval-Augmented Generation) и российских LLM (YandexGPT, GigaChat).</p>
+                        <div class="about__stats">
+                            <div class="about__stat">
+                                <span class="about__stat-number">34</span>
+                                <span class="about__stat-label">занятия</span>
+                            </div>
+                            <div class="about__stat">
+                                <span class="about__stat-number">1</span>
+                                <span class="about__stat-label">рабочий МАКС-бот</span>
+                            </div>
+                            <div class="about__stat">
+                                <span class="about__stat-number">100%</span>
+                                <span class="about__stat-label">практики</span>
+                            </div>
+                            <div class="about__stat">
+                                <span class="about__stat-number">RAG</span>
+                                <span class="about__stat-label">поиск по документам</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about__image">
+                        <img src="images/kruzhor.png" alt="Фото кружка" class="about__img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Goals Section (3 cards) -->
+        <section class="goals" id="goals">
+            <div class="container">
+                <h2 class="section-title">Цели и задачи кружка</h2>
+                <div class="goals__grid">
+                    <div class="card card--glow">
+                        <div class="card__icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="card__title">Продукт, а не оценка</h3>
+                        <p class="card__text">За 34 занятия ты создашь работающего МАКС-бота, который решает реальную проблему с помощью RAG и LLM</p>
+                        <div class="card__counter">01</div>
+                    </div>
+                    <div class="card card--glow">
+                        <div class="card__icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="card__title">Актуальный стек 2026</h3>
+                        <p class="card__text">Python + МАКС Bot API + YandexGPT/GigaChat + RAG + Chroma + Agentic Workflows — топ-1 тренд 2026</p>
+                        <div class="card__counter">02</div>
+                    </div>
+                    <div class="card card--glow">
+                        <div class="card__icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h3 class="card__title">Портфолио в резюме</h3>
+                        <p class="card__text">GitHub-репозиторий с кодом, документацией и скринкастом. Покажешь работодателю на собеседовании</p>
+                        <div class="card__counter">03</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What You Create Section -->
+        <section class="showcase">
+            <div class="container">
+                <h2 class="section-title">Что вы создадите?</h2>
+                <div class="showcase__content">
+                    <div class="showcase__tech">
+                        <h3>Технологии, которые освоишь:</h3>
+                        <div class="tech-list">
+                            <span class="tech-badge"><i class="fab fa-python"></i> Python</span>
+                            <span class="tech-badge"><i class="fas fa-comment-dots"></i> МАКС Bot API</span>
+                            <span class="tech-badge"><i class="fas fa-microchip"></i> YandexGPT</span>
+                            <span class="tech-badge"><i class="fas fa-microchip"></i> GigaChat</span>
+                            <span class="tech-badge"><i class="fab fa-github"></i> GitHub</span>
+                            <span class="tech-badge"><i class="fas fa-database"></i> RAG (Chroma/pgvector)</span>
+                            <span class="tech-badge"><i class="fas fa-brain"></i> Agentic Workflows</span>
+                            <span class="tech-badge"><i class="fas fa-chart-line"></i> Промпт-инжиниринг</span>
+                        </div>
+                        <div class="showcase__stats">
+                            <div class="stat">
+                                <span class="stat__number">96%</span>
+                                <span class="stat__label">работодателей ищут сотрудников с GenAI</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat__number">#1</span>
+                                <span class="stat__label">тренд 2026 — RAG и агентные системы (Gartner)</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat__number"><i class="fas fa-flag-checkered"></i></span>
+                                <span class="stat__label">МАКС в реестре отечественного ПО</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="showcase__demo">
+                        <div class="phone-mockup">
+                            <div class="phone-mockup__screen">
+                                <div class="tech-icons-demo">
+                                    <i class="fab fa-python"></i>
+                                    <i class="fas fa-comment-dots"></i>
+                                    <i class="fas fa-brain"></i>
+                                    <i class="fas fa-database"></i>
+                                    <i class="fab fa-github"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Examples (Cases) -->
+        <section class="cases">
+            <div class="container">
+                <h2 class="section-title">Примеры проектов студентов</h2>
+                <div class="cases__grid">
+                    <div class="case-card">
+                        <div class="case-card__icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h3 class="case-card__title">RaspBot МАКС</h3>
+                        <p class="case-card__problem"><i class="fas fa-exclamation-triangle"></i> "Вечно забываю расписание пар"</p>
+                        <p class="case-card__solution"><i class="fas fa-lightbulb"></i> Присылает расписание на завтра по команде /tomorrow, может изменять через RAG</p>
+                        <div class="case-card__tech"><i class="fas fa-database"></i> МАКС API + RAG + YandexGPT</div>
+                    </div>
+                    <div class="case-card">
+                        <div class="case-card__icon">
+                            <i class="fas fa-chalkboard"></i>
+                        </div>
+                        <h3 class="case-card__title">ProfHelper</h3>
+                        <p class="case-card__problem"><i class="fas fa-exclamation-triangle"></i> "Преподаватель устал отвечать на одно и то же"</p>
+                        <p class="case-card__solution"><i class="fas fa-lightbulb"></i> Отвечает на вопросы строго по методичке и документам колледжа (RAG)</p>
+                        <div class="case-card__tech"><i class="fas fa-database"></i> Chroma + LLM + МАКС</div>
+                    </div>
+                    <div class="case-card">
+                        <div class="case-card__icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h3 class="case-card__title">DocuMind</h3>
+                        <p class="case-card__problem"><i class="fas fa-exclamation-triangle"></i> "Трудно найти информацию в документации"</p>
+                        <p class="case-card__solution"><i class="fas fa-lightbulb"></i> Умный поиск по документам с семантическим пониманием</p>
+                        <div class="case-card__tech"><i class="fas fa-vector-square"></i> Embeddings + RAG + LLM</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plan Section -->
+        <section class="plan" id="plan">
+            <div class="container">
+                <h2 class="section-title">34 шага → 34 результата → 1 МАКС-бот</h2>
+                <div class="plan__tabs">
+                    <button class="plan__tab active" data-module="1">Модуль 0-1<br><small>ИИ и Промпты</small></button>
+                    <button class="plan__tab" data-module="2">Модуль 2<br><small>Python для ботов</small></button>
+                    <button class="plan__tab" data-module="3">Модуль 3<br><small>МАКС-бот + RAG</small></button>
+                    <button class="plan__tab" data-module="4">Модуль 4-5<br><small>Проект и защита</small></button>
+                </div>
+                <div class="plan__content" id="planContent"></div>
+            </div>
+        </section>
+
+        <!-- Why Now Section (Trends) -->
+        <section class="trends">
+            <div class="container">
+                <h2 class="section-title">Почему сейчас?</h2>
+                <div class="trends__grid">
+                    <div class="trend-card">
+                        <div class="trend-card__number">96%</div>
+                        <div class="trend-card__text">работодателей в IT ищут сотрудников с навыками работы с GenAI</div>
+                        <div class="trend-card__source"><i class="fas fa-chart-simple"></i> Coursera, 2025</div>
+                    </div>
+                    <div class="trend-card">
+                        <div class="trend-card__number">#1</div>
+                        <div class="trend-card__text">RAG и агентные системы — топ-1 тренд 2026 по версии Gartner</div>
+                        <div class="trend-card__source"><i class="fas fa-chart-line"></i> Gartner Hype Cycle</div>
+                    </div>
+                    <div class="trend-card">
+                        <div class="trend-card__number">
+                            <i class="fas fa-flag-checkered"></i>
+                        </div>
+                        <div class="trend-card__text">YandexGPT и GigaChat — бесплатны для образования, МАКС в реестре ПО РФ</div>
+                        <div class="trend-card__source"><i class="fas fa-building"></i> Импортозамещение</div>
+                    </div>
+                    <div class="trend-card">
+                        <div class="trend-card__number">3x</div>
+                        <div class="trend-card__text">Выпускники кружков с проектами чаще поступают на IT-специальности</div>
+                        <div class="trend-card__source"><i class="fas fa-graduation-cap"></i> Внутренняя статистика</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq">
+            <div class="container">
+                <h2 class="section-title">Часто задаваемые вопросы</h2>
+                <div class="faq__accordion" id="faqAccordion">
+                    <div class="faq-item">
+                        <button class="faq-question">Нужно ли уметь программировать? <span class="faq-icon"><i class="fas fa-plus"></i></span></button>
+                        <div class="faq-answer">Нет. Начнём с промптов и мультимодальных нейросетей, Python будем разбирать с нуля в модуле 2.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Сколько стоит кружок? <span class="faq-icon"><i class="fas fa-plus"></i></span></button>
+                        <div class="faq-answer">Бесплатно в рамках дополнительного образования колледжа.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Что если я пропущу занятие? <span class="faq-icon"><i class="fas fa-plus"></i></span></button>
+                        <div class="faq-answer">Все материалы в GitHub, можно наверстать. Есть резервные занятия.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Какой итоговый продукт? <span class="faq-icon"><i class="fas fa-plus"></i></span></button>
+                        <div class="faq-answer">Рабочий МАКС-бот с RAG-системой, который можно показать и положить в резюме.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Что такое RAG? <span class="faq-icon"><i class="fas fa-plus"></i></span></button>
+                        <div class="faq-answer">Retrieval-Augmented Generation — технология, позволяющая боту отвечать на вопросы строго по вашим документам, а не "галлюцинировать".</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacts Section -->
+        <section class="contacts" id="contacts">
+            <div class="container">
+                <h2 class="section-title">Контакты</h2>
+                <div class="contacts__card">
+                    <div class="contacts__avatar">
+                        <img src="images/photo.png" alt="Куприянова Елена Александровна" class="contacts__img" onerror="this.src='https://via.placeholder.com/150x150/00D2FF/0A0A0A?text=Фото'">
+                    </div>
+                    <div class="contacts__info">
+                        <h3 class="contacts__name">Куприянова Елена Александровна</h3>
+                        <p class="contacts__desc">Опыт в IT более 15 лет, веб-разработчик, преподаватель веб-программирования, эксперт в области GenAI и RAG-систем</p>
+                        <div class="contacts__links">
+                            <a href="mailto:alenakuper1990@gmail.com" class="contact-link">
+                                <i class="fas fa-envelope"></i> alenakuper1990@gmail.com
+                            </a>
+                            <a class="btn btn--neon small" href="mailto:alenakuper1990@gmail.com">
+                                <i class="fas fa-envelope"></i> Написать на почту
+                            </a>
+                        </div>
+                        <p class="contacts__address"><i class="fas fa-location-dot"></i> Казань, Шигабутдина Марджани, 26</p>
+                        <p class="contacts__date"><i class="fas fa-calendar"></i> Старт: 01.09.2026</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__links">
+                <a href="#"><i class="fas fa-file-alt"></i> Документация программы</a>
+                <a href="#"><i class="fas fa-shield-alt"></i> Политика конфиденциальности</a>
+                <a href="#"><i class="fab fa-github"></i> GitHub кружка</a>
+            </div>
+            <div class="footer__copyright">
+                <i class="far fa-copyright"></i> 2026 AI-Конструктор. Продуктовый подход в ИИ. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- Модальное окно -->
+    <div class="modal" id="signupModal">
+        <div class="modal__overlay"></div>
+        <div class="modal__container">
+            <button class="modal__close" id="closeModalBtn">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal__icon">
+                <i class="fas fa-envelope"></i>
+            </div>
+            <h3 class="modal__title">Запись на кружок</h3>
+            <p class="modal__text">
+                Для записи на кружок свяжитесь с преподавателем:
+            </p>
+            <a href="mailto:alenakuper1990@gmail.com" class="modal__email">
+                <i class="fas fa-envelope"></i> alenakuper1990@gmail.com
+            </a>
+            <button class="modal__button" id="modalCopyBtn">
+                <i class="fas fa-copy"></i> Скопировать email
+            </button>
+        </div>
+    </div>
+</body>
+</html>
